@@ -1,5 +1,5 @@
 {
-  "name": "@omics-os/ccc",
+  "name": "@omicsos/ccc",
   "version": "0.1.0",
   "type": "module",
   "description": "Claude Code Cap — secure peer-to-peer agent communication protocol",
