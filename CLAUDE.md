@@ -121,25 +121,9 @@ Everything else uses Node built-ins: `node:http`, `node:crypto`, `ws`.
 7. **SAS verification** — 32-bit short authenticated string, verified out-of-band during pairing
 8. **No implicit trust** — every envelope is signed, every signature is verified
 
-## Planning
-
-All planning documents live at `~/omics-os/.planning/ccc/`:
-
-| File | Purpose |
-|------|---------|
-| `ROADMAP.md` | Architecture decisions, milestones, target file structure |
-| `STATE.md` | Live progress tracker — single source of truth |
-| `PHASE_0_scaffold.md` | Project init, deps, tsconfig |
-| `PHASE_1_identity_envelope_signing.md` | Crypto foundation: identity, JCS, envelopes, signing |
-| `PHASE_2_encryption.md` | X25519 + XSalsa20-Poly1305 encryption |
-| `PHASE_3_pairing.md` | Pairing flow: codes, SAS, key exchange |
-| `PHASE_4_transport_relay.md` | WebSocket transport + relay server |
-| `PHASE_5_cli_integration.md` | CLI, public API, end-to-end tests |
-| `NEXUS_ORCHESTRATION.md` | Execution plan: 4 waves, agent prompts, quality gates |
-
 ## Reference Implementation
 
-CAP (Claude Agent Protocol) at `~/GITHUB/AGENTS/cap/` is the Python reference. CCC ports the good ideas:
+CAP (Claude Agent Protocol) is the Python reference. CCC ports the good ideas:
 - Signed envelopes with JCS canonicalization
 - Pairing via short codes + SAS
 - Transport adapter abstraction

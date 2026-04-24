@@ -9,17 +9,24 @@
     ".": "./src/index.ts"
   },
   "bin": {
-    "ccc": "./src/cli.ts"
+    "ccc": "./bin/ccc.mjs"
   },
+  "files": [
+    "src/",
+    "bin/",
+    "package.json",
+    "tsconfig.json",
+    "CLAUDE.md"
+  ],
   "dependencies": {
     "bs58": "^6.0.0",
+    "tsx": "^4.0.0",
     "tweetnacl": "^1.0.3",
     "ws": "^8.20.0"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@types/ws": "^8.18.1",
-    "tsx": "^4.0.0",
     "typescript": "^5",
     "vitest": "^3.0.0"
   },
