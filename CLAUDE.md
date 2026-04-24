@@ -1,6 +1,6 @@
 # CCC (Claude Code Cap)
 
-Secure peer-to-peer protocol library for cross-machine agent communication. TypeScript/Bun. Zero Claude Code coupling.
+Secure peer-to-peer protocol library for cross-machine agent communication. TypeScript/Node. Zero Claude Code coupling.
 
 ## What CCC Is
 
@@ -25,9 +25,9 @@ Transport (WebSocket direct or via relay)
 ## Commands
 
 ```bash
-bun test              # Run all tests
-bun run typecheck     # TypeScript strict check (tsc --noEmit)
-bun run src/cli.ts    # CLI entry point
+npm test              # Run all tests (vitest)
+npm run typecheck     # TypeScript strict check (tsc --noEmit)
+npx tsx src/cli.ts    # CLI entry point
 ```
 
 ## CLI
@@ -93,7 +93,7 @@ Only two external dependencies. No exceptions.
 | `tweetnacl` | 20KB | Ed25519 sign/verify, X25519 ECDH, XSalsa20-Poly1305 |
 | `bs58` | 3KB | Base58 encoding for peer IDs and signatures |
 
-Everything else uses Bun built-ins: `Bun.serve()`, `WebSocket`, `crypto.getRandomValues`.
+Everything else uses Node built-ins: `node:http`, `node:crypto`, `ws`.
 
 ## Design Decisions
 
@@ -145,14 +145,14 @@ CAP (Claude Agent Protocol) at `~/GITHUB/AGENTS/cap/` is the Python reference. C
 - Transport adapter abstraction
 - Byte preservation guarantee
 
-CCC adds what CAP lacks: message-level encryption, stateless relay, TypeScript/Bun runtime.
+CCC adds what CAP lacks: message-level encryption, stateless relay, TypeScript/Node runtime.
 
 ## Rules
 
 1. **Two dependencies.** tweetnacl + bs58. If you need something else, find a way without it.
 2. **No Claude Code coupling.** CCC never imports from CCT, MCP SDK, or anything session-specific.
 3. **Tests use temp directories.** Never touch real `~/.ccc/` in tests.
-4. **`bun test && bun run typecheck` must pass** before any commit.
+4. **`npm test && npm run typecheck` must pass** before any commit.
 5. **Binary WebSocket frames.** Not text. Byte preservation is load-bearing for signatures.
 6. **Integer timestamps.** Unix milliseconds, not ISO strings. Deterministic, no timezone parsing.
 7. **Base58 everywhere.** Peer IDs, signatures, nonces, ciphertexts — all base58 encoded in JSON.

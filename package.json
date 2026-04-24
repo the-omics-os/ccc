@@ -1,0 +1,31 @@
+{
+  "name": "ccc",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Claude Code Cap — secure peer-to-peer agent communication protocol",
+  "author": "Kevin Yar <kevin.yar@omics-os.com>",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "ccc": "./src/cli.ts"
+  },
+  "dependencies": {
+    "bs58": "^6.0.0",
+    "tweetnacl": "^1.0.3",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.0.0",
+    "typescript": "^5",
+    "vitest": "^3.0.0"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "cli": "npx tsx src/cli.ts"
+  }
+}
