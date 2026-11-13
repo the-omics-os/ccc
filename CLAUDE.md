@@ -4,7 +4,7 @@ Secure peer-to-peer protocol library for cross-machine agent communication. Type
 
 ## What CCC Is
 
-CCC is a **protocol library** — identity, signing, encryption, pairing, and transport. Any TypeScript project can import it. CCT (Claude Code Talk) is its primary consumer, using CCC when messages need to cross machine boundaries securely.
+CCC is a **protocol library** — identity, signing, encryption, pairing, and transport. Any TypeScript project can import it. CCT (Cross-Context Talk) is its primary consumer, using CCC when messages need to cross machine boundaries securely.
 
 CCC is **not** a messaging system, daemon, or MCP server. It has no pools, no hooks, no session management. That's CCT's job.
 
