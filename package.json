@@ -16,7 +16,7 @@
     "bin/",
     "package.json",
     "tsconfig.json",
-    "CLAUDE.md"
+    "AGENTS.md"
   ],
   "dependencies": {
     "bs58": "^6.0.0",
